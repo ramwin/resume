@@ -10,6 +10,7 @@ BUILDDIR      = _build
 
 # 简历 PDF 文件名(投递用), make pdf 会覆盖同名文件
 PDF_NAME      = 王祥的简历_AI_Agent_上海交通大学
+PDF_NAME_ENG  = Xiang_Wang_resume_AI_Agent_Shanghai_Jiaotong_University
 # PDF 只依赖 markdown, 用一个独立的小 venv, 不污染系统 python
 PDF_VENV      = .venv-pdf
 
@@ -24,7 +25,13 @@ pdf:
 	@$(PDF_VENV)/bin/python -c "import markdown" 2>/dev/null || $(PDF_VENV)/bin/pip install -q markdown
 	$(PDF_VENV)/bin/python export_pdf.py -o "$(PDF_NAME).pdf"
 
-.PHONY: help pdf Makefile
+.PHONY: pdf-eng
+pdf-eng:
+	@test -d $(PDF_VENV) || python3 -m venv $(PDF_VENV)
+	@$(PDF_VENV)/bin/python -c "import markdown" 2>/dev/null || $(PDF_VENV)/bin/pip install -q markdown
+	$(PDF_VENV)/bin/python export_pdf.py -s README_eng.md -t "Xiang Wang · AI Agent Engineering · Resume" -o "$(PDF_NAME_ENG).pdf"
+
+.PHONY: help pdf pdf-eng Makefile
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).

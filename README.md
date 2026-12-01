@@ -13,7 +13,7 @@
 | 邮箱 | [ramwin@qq.com](mailto:ramwin@qq.com) |
 | 教育 | 上海交通大学 · 化学工程与工艺 · 本科（2010.09 – 2014.07） |
 | 求职方向 | AI Agent 工程 / 大模型应用落地 / Agent 评测与平台工程 / AI 全栈 |
-| 技术影响力 | GitHub [57 followers](https://github.com/ramwin) · PyPI [42 个包](https://pypi.org/user/ramwin/) · Stack Overflow [6343 分](https://stackoverflow.com/users/3601654/ramwin) |
+| 技术影响力 | GitHub [58 followers](https://github.com/ramwin) · PyPI [42 个包](https://pypi.org/user/ramwin/) · Stack Overflow [6383 分](https://stackoverflow.com/users/3601654/ramwin) |
 
 ## 核心优势
 
@@ -21,8 +21,9 @@
   再用评测集度量每个 AI 环节的好坏——而不是把不确定性甩给用户。
 * **Agent 质量能兜住**：主导多智能体测试平台设计（七阶段契约 + golden 评测集 + 失败样本回流），
   把"AI 做得对不对"变成可回归、可版本化、可灰度的工程问题。
-* **工具链自己写自己发**：自研 4 个 DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主）插件，
-  其中 2 个已开源并在 npm 发版，走完"源码 → 单元测试 → npm 发版 → 官方插件市场 PR"全链路。
+* **工具链自己写自己发**：自研 6 个 DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主）插件与技能包，
+  其中 4 个已开源并在 npm 发版（工作区状态、回合提醒、分支清理、技能包更新），
+  走完"源码 → 单元测试 → npm 发版 → 官方插件市场 PR"全链路。
 * **底子够厚**：Python/Django 专家级，千万级用例、上千台执行机、上亿条日志、TB 级 tick 数据都扛过；
   高可用、灰度、容器化、消息队列不是概念，是交付过的东西。
 
@@ -55,7 +56,10 @@
 * **人在环路**：关键判定环节保留人工复核入口，人工结论与模型结论分别记账，便于事后归因。
 
 **产出**：平台方案与专题文档已整理为公开知识库
-（[多智能体测试平台专题](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/) 含架构、版本化、自进化、外部横评），
+（[多智能体测试平台专题](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/) 含架构、
+[Agent 版本化](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/agent-versioning.html)、
+[自进化](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/self-evolution.html)、
+[环境管理系统稳定性](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/environment-management-stability.html)、外部横评），
 与外部模型逐条交叉校对，未证实的结论单独挂"待验证"清单。
 
 ### 二、DSH 插件体系（开源 · npm 已发布 · 插件市场上架）
@@ -65,9 +69,11 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
 | 插件 | 作用 | 状态 |
 | --- | --- | --- |
 | [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status) | 工作区目录树显示会话聚合状态（等待/运行/完成），嵌套会话向上冒泡 | npm `0.1.0` 已发布，已提插件市场 PR |
-| [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | 回合结束提醒，支持自定义音频/上传/按设备记忆音量 | npm `0.4.0` 已发布 |
-| dsh-hide-left-sidebar | 像桌面端那样整栏收起侧栏并保留唤起入口 | 自用，发版准备中 |
-| dsh-branch-cleaner | 识别已合并/已变基/PR 已合的分支，安全清理并留备份 ref | 自用 |
+| [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | 回合结束提醒，支持自定义音频/上传/按设备记忆音量 | npm `0.3.1` 已发布（`0.4.0` 已打 tag，`0.5.0` 进行中） |
+| [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner) | 识别已合并/已变基/PR 已合的分支，安全清理并留备份 ref | npm `0.1.0` 已发布 |
+| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | 把"主仓 + 子模块"批量维护包成一条命令的技能包（默认只读） | npm `0.1.1` 已发布，已装进我自己的 profile |
+| [dsh-logout-button](https://github.com/ramwin/dsh-logout-button) | DSH Web 端退出登录入口 | 已开源，发版准备中 |
+| dsh-hide-left-sidebar / dsh-connection-keeper | 像桌面端那样整栏收起侧栏并保留唤起入口 / 保持 Web 连接存活 | 自用，发版准备中 |
 
 技术要点（都是踩过坑才写对的）：
 
@@ -75,7 +81,9 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
   给 AppFrame 改写 `grid-template-columns`，再用看门狗接管宿主替换节点；
 * `exports.inject` 是激活门（`dsh.client.inject` 只排加载顺序），搞混就是"插件装了但没效果"；
 * 每个插件都带**不依赖浏览器的单测**（自建 DOM / React / 插槽桩，`node --test`），
-  改完先跑测试再热更新核对 `rev` 哈希。
+  改完先跑测试再热更新核对 `rev` 哈希；
+* 打包也是产品的一部分：技能包里的 `--explain` 曾因两个数据文件路径算错而**静默跳过**一项自检，
+  修法是测试里钉死期望规则条数、禁止 skip——**被跳过的检查等于没检查**。
 
 ### 三、多模型交叉评审房间（人在环路的多 Agent 协作）
 
@@ -147,9 +155,11 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
 
 * 累计向开源项目提交 **50+ 个 PR**，[PyPI 发布 42 个包](https://pypi.org/user/ramwin/)。
 * Agent 工具链：[dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status)、
-  [dsh-turn-music](https://github.com/ramwin/dsh-turn-music)（均已发版）。
+  [dsh-turn-music](https://github.com/ramwin/dsh-turn-music)、
+  [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner)、
+  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update)（四个均已在 npm 发版）。
 * [viewflow-rest](https://github.com/ramwin/viewflow-rest)（27 star）：OA 流程封装授权、流程校验、逻辑图，可像写 DAG 一样自定义流程。
-* [china-public-data](https://github.com/ramwin/china-public-data)（116 star）：递归解析国内高校与行业数据。
+* [china-public-data](https://github.com/ramwin/china-public-data)（118 star）：递归解析国内高校与行业数据。
 * [django-rest-extensions](https://github.com/ramwin/django-reference/blob/master/rest-framework/README.md)：注册 model 即生成 CRUD REST 接口的脚手架。
 * [hot-redis](https://github.com/ramwin/hot-redis)：在 Redis 之上做的 Python 缓存层。
 * [django-command](https://github.com/ramwin/django-command)：常驻/定时/指定次数运行命令，支持软退出与超大数据集分批。

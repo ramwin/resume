@@ -14,7 +14,7 @@
 | Email | [ramwin@qq.com](mailto:ramwin@qq.com) |
 | Education | Shanghai Jiao Tong University · Chemical Engineering & Technology · B.Eng (2010.09 – 2014.07) |
 | Target roles | AI Agent Engineer / LLM application engineering / Agent evaluation & platform engineering / AI full stack |
-| Presence | GitHub [57 followers](https://github.com/ramwin) · PyPI [42 packages](https://pypi.org/user/ramwin/) · Stack Overflow [6,343 reputation](https://stackoverflow.com/users/3601654/ramwin) |
+| Presence | GitHub [58 followers](https://github.com/ramwin) · PyPI [42 packages](https://pypi.org/user/ramwin/) · Stack Overflow [6,383 reputation](https://stackoverflow.com/users/3601654/ramwin) |
 
 ## Core Strengths
 
@@ -24,8 +24,9 @@
 * **I can make agent quality hold up**: I lead the design of a multi-agent testing platform
   (seven-stage contracts + golden evaluation set + failure-to-test-case feedback loop), turning
   "is the AI right?" into something that can be re-run, versioned and rolled out gradually.
-* **I build and ship my own tooling**: four DSH (DeepSeek Harness, a coding-agent host similar to Claude Code)
-  plugins, two of them open-sourced and published on npm, going through the full chain of
+* **I build and ship my own tooling**: six DSH (DeepSeek Harness, a coding-agent host similar to Claude Code)
+  plugins and skill packages; four of them are open source and published on npm (workspace status,
+  turn music, branch cleaner, skill-package updater), going through the full chain of
   source → unit tests → npm release → marketplace PR.
 * **Deep engineering base**: expert-level Python/Django; I have carried ten-million-scale test cases,
   1,000+ execution machines, 100M+ log lines and TB-level tick data. High availability, gradual rollout,
@@ -68,8 +69,11 @@ but a way to measure an agent's capability boundary.
 
 **Output**: the design and its companion articles are published as an open knowledge base
 ([multi-agent testing platform](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/):
-architecture, versioning, self-evolution, external landscape), cross-checked point by point with external
-models, with unverified claims kept on a separate "pending evidence" list.
+architecture, [agent versioning](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/agent-versioning.html),
+[self-evolution](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/self-evolution.html),
+[environment-management stability](https://linux-reference.ramwin.com/ai/testing/agent-testing-platform/environment-management-stability.html),
+external landscape), cross-checked point by point with external models, with unverified claims kept on a
+separate "pending evidence" list.
 
 ### 2. DSH Plugin Suite (open source, on npm, marketplace submission)
 
@@ -79,9 +83,11 @@ so when something is missing I write the plugin myself:
 | Plugin | What it does | Status |
 | --- | --- | --- |
 | [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status) | Aggregated session status (waiting / running / finished) on workspace tree rows, bubbling up from nested sessions | npm `0.1.0` published, marketplace PR submitted |
-| [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | Reminder when a turn finishes; custom audio, upload, per-device volume memory | npm `0.4.0` published |
-| dsh-hide-left-sidebar | Collapse the whole sidebar like the desktop client, keeping a way to bring it back | Personal use, release in progress |
-| dsh-branch-cleaner | Find branches already merged / rebased / PR-merged, delete them safely with backup refs | Personal use |
+| [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | Reminder when a turn finishes; custom audio, upload, per-device volume memory | npm `0.3.1` published (`0.4.0` tagged, `0.5.0` in progress) |
+| [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner) | Find branches already merged / rebased / PR-merged, delete them safely with backup refs | npm `0.1.0` published |
+| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | Skill package that turns "main repo + submodule" bulk maintenance into one command (read-only by default) | npm `0.1.1` published, installed in my own profile |
+| [dsh-logout-button](https://github.com/ramwin/dsh-logout-button) | Logout entry for the DSH web UI | Open source, release in progress |
+| dsh-hide-left-sidebar / dsh-connection-keeper | Collapse the whole sidebar like the desktop client; keep the web socket alive | Personal use, release in progress |
 
 Engineering notes (each one learned the hard way):
 
@@ -92,6 +98,9 @@ Engineering notes (each one learned the hard way):
   you "installed but no effect".
 * Every plugin ships **unit tests that need no browser** (hand-rolled DOM / React / slot stubs, `node --test`);
   tests run first, then hot-reload is verified against the `rev` hash.
+* Packaging is part of the product: my skill package's `--explain` silently skipped one of its own checks
+  because two data files were looked up from the wrong directory. The fix was to pin the expected rule count
+  in the test and forbid skipping — **a skipped check is the same as no check**.
 
 ### 3. Cross-Model Review Room (multi-agent collaboration, human in the loop)
 
@@ -122,10 +131,10 @@ where they can be controlled.
 * Published notes: [context engineering](https://linux-reference.ramwin.com/ai/agent-engineering/context-engineering.html),
   [DAG orchestration](https://linux-reference.ramwin.com/ai/agent-engineering/dag.html),
   [model routing](https://linux-reference.ramwin.com/ai/agent-engineering/model-routing.html),
-  [layered architecture for weak models](https://linux-reference.ramwin.com/ai/agent-engineering/weak-model-layered-architecture.html).
+  [weak-model layered architecture](https://linux-reference.ramwin.com/ai/agent-engineering/weak-model-layered-architecture.html).
 * I also built **model-gateway adaptation and probing tools** for DSH on the intranet (mock gateway, request
-  probe, request summariser), solving the problem that only an internal model was reachable and could not be
-  compared against external ones.
+  probe, request summariser), because only an internal model was reachable and it could not be compared
+  against external ones.
 
 ## Engineering Background
 
@@ -133,21 +142,17 @@ where they can be controlled.
 
 * **LTE 4G wireless product test system** (2022.12 – 2025.04 · project owner / full stack, team of 6)
     * Connected test-case design, strategy planning and execution into one flow, with unified APIs and an
-      adaptation layer for other subsystems.
-    * **Ten-million-scale test cases** filtered by any condition and dispatched by several matching modes.
-    * Millions of tasks scheduled in batches across **1,000+ executors**; planned the upgrade path and
-      execution flow.
-    * Full traceability: every bug can be traced back to the task and the logs.
+      adaptation layer for other subsystems; **ten-million-scale test cases** filtered by any condition.
+    * Millions of tasks scheduled in batches across **1,000+ executors**, with full traceability: every bug
+      can be traced back to the task and the logs.
     * Containerization + Nginx gradual routing + Redis cluster + company ops standards for **99.99%** availability.
 
 * **LTE performance monitoring platform** (2021.07 – 2022.12 · project owner / system architect)
     * Fully automated daily performance testing, archiving and comparison; analysed **100M+** CPU/SoC
       instruction log lines to infer CPU behaviour and performance deltas.
-    * Challenge 1: a very long pipeline (request VM → mount disk → sync a **50+GB** repo → build → dispatch →
-      collect → analyse) with hundreds of concurrent users, while still locating the stall point of any task;
-      solved with a shared disk plus lock, per-commit artefact cache and task-level resume.
-    * Challenge 2: **100GB+** logs per run; a custom file format plus multi-process chunked parsing, where each
-      process loads only the structs it needs, brought parsing down to an acceptable time.
+    * Two hard problems solved: a very long pipeline (request VM → mount disk → sync a **50+GB** repo → build →
+      dispatch → collect → analyse) with hundreds of concurrent users and per-task stall localisation; and
+      **100GB+** logs per run parsed by a custom file format plus multi-process chunked reading.
 
 * **Wireless base-station SoC performance/power optimisation** (2025.04 – 2026.08 · solution design)
     * Estimated performance and power gains of optimisation options from simulation logs and compared their
@@ -156,41 +161,38 @@ where they can be controlled.
 ### Ruitian Investment Management
 
 * Cleaning, validation and analysis of multi-broker tick and price data (TB level, cross-validated).
-* Designed a **batch task framework**: Ceph filesystem + Redis for task deployment, parallelised on company K8s.
-* Designed a **pandas processing framework**: normalising data from different brokers by changing config only.
-* Designed a **data comparison framework**: tolerance ranges and cross-check counts configured per rule to get
-  multi-source comparison and monitoring.
+* Designed three internal frameworks: **batch tasks** (Ceph + Redis, parallelised on company K8s),
+  **pandas processing** (normalise a new broker by changing config only) and **data comparison**
+  (per-rule tolerance ranges and cross-check counts for multi-source monitoring).
 
 ### Sharegine Network Technology (Duishang business social app)
 
-* Business social product; owned all backend APIs and real-time interaction.
-* WebSocket-based chat and real-time web interaction.
-* Redis + Celery + RabbitMQ behind a **40-million-scale** matching queue and the recommendation mechanism.
-* Microservice development with layer isolation.
+* Business social product; owned all backend APIs and real-time interaction (WebSocket chat and live web).
+* Redis + Celery + RabbitMQ behind a **40-million-scale** matching queue and the recommendation mechanism;
+  microservice development with layer isolation.
 
 ### Other
 
-* **Solana trading system**: full market-data listening and archiving; TB-level storage, 1,000+ QPS WebSocket
-  push, 2,000+ QPS trade processing, millisecond-level triggering, planning for 10+ servers.
+* **Solana trading system**: market-data listening and archiving, TB-level storage, 1,000+ QPS WebSocket push,
+  2,000+ QPS trade processing, millisecond-level triggering, planned for 10+ servers.
 
 ## Open Source & Technical Influence
 
 * **50+ PRs** to open-source projects; [42 packages published on PyPI](https://pypi.org/user/ramwin/).
 * Agent tooling: [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status),
-  [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) (both released).
+  [dsh-turn-music](https://github.com/ramwin/dsh-turn-music),
+  [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner),
+  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) (all four released on npm).
 * [viewflow-rest](https://github.com/ramwin/viewflow-rest) (27 stars): authorisation, validation and logic
   diagrams for OA workflows — define a custom process like writing a DAG.
-* [china-public-data](https://github.com/ramwin/china-public-data) (116 stars): recursive parsing of domestic
+* [china-public-data](https://github.com/ramwin/china-public-data) (118 stars): recursive parsing of domestic
   university and industry data.
-* [django-rest-extensions](https://github.com/ramwin/django-reference/blob/master/rest-framework/README.md):
-  register a model, get CRUD REST endpoints.
-* [hot-redis](https://github.com/ramwin/hot-redis): a Python cache layer on top of Redis.
-* [django-command](https://github.com/ramwin/django-command): run commands permanently / on a schedule /
-  a fixed number of times, with graceful shutdown and batched fetching of huge datasets.
-* Upstream: [wechatpy](https://github.com/jxtech/wechatpy/) (multi-process bug diagnosis, generator for the
-  user list, appid in pay callbacks — 4 PRs), [django](https://github.com/django/django/pull/10497),
+* Smaller packages: [django-rest-extensions](https://github.com/ramwin/django-reference/blob/master/rest-framework/README.md)
+  (register a model, get CRUD endpoints), [hot-redis](https://github.com/ramwin/hot-redis) (Python cache layer),
+  [django-command](https://github.com/ramwin/django-command) (permanent / scheduled / counted command runs).
+* Upstream: [wechatpy](https://github.com/jxtech/wechatpy/) (4 PRs), [django](https://github.com/django/django/pull/10497),
   [tldr-pages](https://github.com/tldr-pages/tldr), [faker](https://github.com/joke2k/faker/pull/769),
-  [jquery.barrager.js](https://github.com/yaseng/jquery.barrager.js/pull/27) and more.
+  [jquery.barrager.js](https://github.com/yaseng/jquery.barrager.js/pull/27).
 * Maintain a DSH and agent-engineering notes site:
   [linux-reference](https://github.com/ramwin/linux-reference) (agent engineering, multi-agent testing platform).
 
@@ -200,10 +202,9 @@ where they can be controlled.
 
 * Orchestration: single-agent loops, DAG orchestration, multi-agent role split with dependency graphs,
   contract design between stages
-* Context: layered prompts (role / tools / safety / task), retrieval augmentation, history compression,
-  persistent memory with budget trimming
-* Tools and protocols: tool granularity and response trimming, permission allow-lists, MCP-style interfaces,
-  plugin-based runtime extension
+* Context and tools: layered prompts (role / tools / safety / task), retrieval augmentation, history
+  compression, budget-trimmed persistent memory, tool granularity and response trimming, permission
+  allow-lists, MCP-style interfaces, plugin-based runtime extension
 * Evaluation and operations: golden evaluation sets, contract compliance and interception rate, trace
   observation, versioning + gates + gradual rollback, human in the loop
 * Model side: multi-model routing and fallback, cost/latency trade-offs, intranet model-gateway adaptation
@@ -214,8 +215,7 @@ where they can be controlled.
 * [Django](https://github.com/ramwin/django-reference/) / DRF: read the source of serializers, views and
   mixins; admin of the Django learning QQ group (461214756); authored django-rest-extensions and viewflow-rest
 * High availability / high concurrency / distributed systems: Redis, Celery, RabbitMQ, K8s, Ceph,
-  Nginx gradual routing, containerization
-* Database design, slow-query and index optimisation
+  Nginx gradual routing, containerization; database design and slow-query/index optimisation
 
 **Frontend & others (proficient)**
 
@@ -229,8 +229,8 @@ where they can be controlled.
 
 **Certificates**
 
-* 2019 H1 Computer Technology and Software Professional Qualification (Junior) · Programmer
-* 2019 H2 Computer Technology and Software Professional Qualification (Intermediate) · Software Designer
+* 2019 · Computer Technology and Software Professional Qualification — Programmer (H1) and Software
+  Designer (H2, intermediate)
 
 ## Education
 
@@ -239,15 +239,12 @@ where they can be controlled.
 | 2010.09 – 2014.07 | Shanghai Jiao Tong University | Chemical Engineering & Technology (B.Eng) |
 
 Not a computer-science graduate: I switched careers by self-teaching after graduation — Coursera courses in
-algorithms, cryptography, Linux and C, then projects and open source to build real engineering depth
-(continuously since 2014).
+algorithms, cryptography and Linux, then projects and open source, continuously since 2014.
 
 ## Summary
 
 * **I like turning the uncertain into the certain**: the value of an agent is not a demo that works once but
-  something that can be re-run, rolled back and costed.
-* **Hands-on**: if the tool is missing I write it and release it; I have delivered everything from database to
-  frontend, from test frameworks to agent toolchains.
+  something that can be re-run, rolled back and costed. Hands-on: if the tool is missing I write it and
+  release it — database to frontend, test frameworks to agent toolchains.
 * **I can explain a design in writing**: proposals, docs and retrospectives are a habit; I maintain a public
-  technical notes site.
-* **Calm and communicative**: led teams of 6 and 10, and done plenty of cross-system integration work.
+  technical notes site. Calm and communicative: led teams of 6 and 10, and plenty of cross-system integration.
