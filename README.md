@@ -21,8 +21,8 @@
   再用评测集度量每个 AI 环节的好坏——而不是把不确定性甩给用户。
 * **Agent 质量能兜住**：主导多智能体测试平台设计（七阶段契约 + golden 评测集 + 失败样本回流），
   把"AI 做得对不对"变成可回归、可版本化、可灰度的工程问题。
-* **工具链自己写自己发**：自研 6 个 DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主）插件与技能包，
-  其中 4 个已开源并在 npm 发版（工作区状态、回合提醒、分支清理、技能包更新），
+* **工具链自己写自己发**：自研 8 个 DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主）插件与技能包，
+  其中 5 个已开源并在 npm 发版（工作区状态、回合提醒、分支清理、技能包更新、多引擎语音识别融合），
   走完"源码 → 单元测试 → npm 发版 → 官方插件市场 PR"全链路。
 * **底子够厚**：Python/Django 专家级，千万级用例、上千台执行机、上亿条日志、TB 级 tick 数据都扛过；
   高可用、灰度、容器化、消息队列不是概念，是交付过的东西。
@@ -71,7 +71,8 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
 | [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status) | 工作区目录树显示会话聚合状态（等待/运行/完成），嵌套会话向上冒泡 | npm `0.1.0` 已发布，已提插件市场 PR |
 | [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | 回合结束提醒，支持自定义音频/上传/按设备记忆音量 | npm `0.3.1` 已发布（`0.4.0` 已打 tag，`0.5.0` 进行中） |
 | [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner) | 识别已合并/已变基/PR 已合的分支，安全清理并留备份 ref | npm `0.1.0` 已发布 |
-| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | 把"主仓 + 子模块"批量维护包成一条命令的技能包（默认只读） | npm `0.1.1` 已发布，已装进我自己的 profile |
+| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | 把"主仓 + 子模块"批量维护包成一条命令的技能包（默认只读） | npm `0.1.1` 已发布，已提插件市场 PR |
+| [dsh-asr-fusion](https://github.com/ramwin/dsh-asr-fusion) | 多引擎语音识别融合：whisper / SenseVoice / 云端端点并行识别，融合成一条转写并给出置信度 | npm `0.1.1` 已发布，已提插件市场 PR |
 | [dsh-logout-button](https://github.com/ramwin/dsh-logout-button) | DSH Web 端退出登录入口 | 已开源，发版准备中 |
 | dsh-hide-left-sidebar / dsh-connection-keeper | 像桌面端那样整栏收起侧栏并保留唤起入口 / 保持 Web 连接存活 | 自用，发版准备中 |
 
@@ -84,6 +85,8 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
   改完先跑测试再热更新核对 `rev` 哈希；
 * 打包也是产品的一部分：技能包里的 `--explain` 曾因两个数据文件路径算错而**静默跳过**一项自检，
   修法是测试里钉死期望规则条数、禁止 skip——**被跳过的检查等于没检查**。
+* 融合不是堆引擎：自己录的 23 个技术术语点实测，whisper 裸跑术语保留 61%、中文 CER 24.5%，
+  两引擎融合后 87% / 6.8%——置信度由跨引擎一致性算，不伪造声学概率。
 
 ### 三、多模型交叉评审房间（人在环路的多 Agent 协作）
 
@@ -157,7 +160,8 @@ DSH（DeepSeek Harness，类 Claude Code 的编码 Agent 宿主，我日常靠�
 * Agent 工具链：[dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status)、
   [dsh-turn-music](https://github.com/ramwin/dsh-turn-music)、
   [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner)、
-  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update)（四个均已在 npm 发版）。
+  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update)、
+  [dsh-asr-fusion](https://github.com/ramwin/dsh-asr-fusion)（五个均已在 npm 发版）。
 * [viewflow-rest](https://github.com/ramwin/viewflow-rest)（27 star）：OA 流程封装授权、流程校验、逻辑图，可像写 DAG 一样自定义流程。
 * [china-public-data](https://github.com/ramwin/china-public-data)（118 star）：递归解析国内高校与行业数据。
 * [django-rest-extensions](https://github.com/ramwin/django-reference/blob/master/rest-framework/README.md)：注册 model 即生成 CRUD REST 接口的脚手架。

@@ -24,10 +24,10 @@
 * **I can make agent quality hold up**: I lead the design of a multi-agent testing platform
   (seven-stage contracts + golden evaluation set + failure-to-test-case feedback loop), turning
   "is the AI right?" into something that can be re-run, versioned and rolled out gradually.
-* **I build and ship my own tooling**: six DSH (DeepSeek Harness, a coding-agent host similar to Claude Code)
-  plugins and skill packages; four of them are open source and published on npm (workspace status,
-  turn music, branch cleaner, skill-package updater), going through the full chain of
-  source → unit tests → npm release → marketplace PR.
+* **I build and ship my own tooling**: eight DSH (DeepSeek Harness, a coding-agent host similar to Claude Code)
+  plugins and skill packages; five of them are open source and published on npm (workspace status,
+  turn music, branch cleaner, skill-package updater, multi-engine speech-recognition fusion), going through
+  the full chain of source → unit tests → npm release → marketplace PR.
 * **Deep engineering base**: expert-level Python/Django; I have carried ten-million-scale test cases,
   1,000+ execution machines, 100M+ log lines and TB-level tick data. High availability, gradual rollout,
   containerization and message queues are things I have delivered, not buzzwords.
@@ -85,7 +85,8 @@ so when something is missing I write the plugin myself:
 | [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status) | Aggregated session status (waiting / running / finished) on workspace tree rows, bubbling up from nested sessions | npm `0.1.0` published, marketplace PR submitted |
 | [dsh-turn-music](https://github.com/ramwin/dsh-turn-music) | Reminder when a turn finishes; custom audio, upload, per-device volume memory | npm `0.3.1` published (`0.4.0` tagged, `0.5.0` in progress) |
 | [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner) | Find branches already merged / rebased / PR-merged, delete them safely with backup refs | npm `0.1.0` published |
-| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | Skill package that turns "main repo + submodule" bulk maintenance into one command (read-only by default) | npm `0.1.1` published, installed in my own profile |
+| [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) | Skill package that turns "main repo + submodule" bulk maintenance into one command (read-only by default) | npm `0.1.1` published, marketplace PR submitted |
+| [dsh-asr-fusion](https://github.com/ramwin/dsh-asr-fusion) | Multi-engine speech-recognition fusion: whisper / SenseVoice / OpenAI-compatible endpoints run in parallel, fused into one transcript with confidence | npm `0.1.1` published, marketplace PR submitted |
 | [dsh-logout-button](https://github.com/ramwin/dsh-logout-button) | Logout entry for the DSH web UI | Open source, release in progress |
 | dsh-hide-left-sidebar / dsh-connection-keeper | Collapse the whole sidebar like the desktop client; keep the web socket alive | Personal use, release in progress |
 
@@ -101,6 +102,9 @@ Engineering notes (each one learned the hard way):
 * Packaging is part of the product: my skill package's `--explain` silently skipped one of its own checks
   because two data files were looked up from the wrong directory. The fix was to pin the expected rule count
   in the test and forbid skipping — **a skipped check is the same as no check**.
+* Fusion is not just stacking engines: on my own 23 technical-term benchmark, whisper alone kept 61% of terms
+  at 24.5% Chinese CER, the two-engine fusion reached 87% at 6.8%. Confidence comes from cross-engine
+  agreement, not a fabricated acoustic probability.
 
 ### 3. Cross-Model Review Room (multi-agent collaboration, human in the loop)
 
@@ -182,7 +186,8 @@ where they can be controlled.
 * Agent tooling: [dsh-workspace-tree-status](https://github.com/ramwin/dsh-workspace-tree-status),
   [dsh-turn-music](https://github.com/ramwin/dsh-turn-music),
   [dsh-branch-cleaner](https://github.com/ramwin/dsh-branch-cleaner),
-  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update) (all four released on npm).
+  [dsh-skill-repo-update](https://github.com/ramwin/dsh-skill-repo-update),
+  [dsh-asr-fusion](https://github.com/ramwin/dsh-asr-fusion) (all five released on npm).
 * [viewflow-rest](https://github.com/ramwin/viewflow-rest) (27 stars): authorisation, validation and logic
   diagrams for OA workflows — define a custom process like writing a DAG.
 * [china-public-data](https://github.com/ramwin/china-public-data) (118 stars): recursive parsing of domestic

@@ -31,7 +31,12 @@ pdf-eng:
 	@$(PDF_VENV)/bin/python -c "import markdown" 2>/dev/null || $(PDF_VENV)/bin/pip install -q markdown
 	$(PDF_VENV)/bin/python export_pdf.py -s README_eng.md -t "Xiang Wang · AI Agent Engineering · Resume" -o "$(PDF_NAME_ENG).pdf"
 
-.PHONY: help pdf pdf-eng Makefile
+.PHONY: check-profile
+# 脉脉 / LinkedIn 档案字段字数自检(不改文件, 只管超没超平台上限)
+check-profile:
+	@python3 check_profile.py
+
+.PHONY: help pdf pdf-eng check-profile Makefile
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
