@@ -1,4 +1,4 @@
-# Xiang Wang · AI Agent Engineering / AI Full Stack
+# Xiang Wang · Agent R&D Engineer (AI Agent Engineering / AI Evaluation)
 
 > 11+ years of backend and full-stack engineering (ten-million-scale test cases, 100M+ log lines,
 > TB-level data, 99.99% availability). Since September 2026 I have been working on **AI Agent engineering**:
@@ -13,7 +13,7 @@
 | Phone | +86 18801903271 |
 | Email | [ramwin@qq.com](mailto:ramwin@qq.com) |
 | Education | Shanghai Jiao Tong University · Chemical Engineering & Technology · B.Eng (2010.09 – 2014.07) |
-| Target roles | AI Agent Engineer / LLM application engineering / Agent evaluation & platform engineering / AI full stack |
+| Target roles | Agent R&D Engineer / AI Agent Engineer / LLM application engineering / AI evaluation & agent quality engineering |
 | Presence | GitHub [58 followers](https://github.com/ramwin) · PyPI [42 packages](https://pypi.org/user/ramwin/) · Stack Overflow [6,383 reputation](https://stackoverflow.com/users/3601654/ramwin) |
 
 ## Core Strengths
@@ -28,6 +28,11 @@
   plugins and skill packages; five of them are open source and published on npm (workspace status,
   turn music, branch cleaner, skill-package updater, multi-engine speech-recognition fusion), going through
   the full chain of source → unit tests → npm release → marketplace PR.
+* **Measurable results on the model side**: multi-engine ASR fusion (whisper / SenseVoice / a cloud
+  endpoint in parallel, with confidence derived from cross-engine agreement rather than fake acoustic
+  probabilities — on my own 23-term benchmark, technical-term retention 61% → 87% and Chinese CER
+  24.5% → 6.8%), intranet model-gateway adaptation and request probes, and multi-model cross-review
+  (parallel external reviewers + a 10-second human interrupt window + replayable, signed records).
 * **Deep engineering base**: expert-level Python/Django; I have carried ten-million-scale test cases,
   1,000+ execution machines, 100M+ log lines and TB-level tick data. High availability, gradual rollout,
   containerization and message queues are things I have delivered, not buzzwords.
@@ -36,7 +41,7 @@
 
 | Period | Company | Role | Focus |
 | --- | --- | --- | --- |
-| 2021.07 – present | Huawei Technologies (Shanghai) | System Designer | **AI Agent & testing intelligence since 2026.09**: multi-agent testing platform, evaluation of test-AI capabilities; 2021.07 – 2026.08: test frameworks and daily automation, 100M+ log analysis, scheduling across 1,000+ executors |
+| 2021.07 – present | Huawei Technologies (Shanghai) · Huawei Cloud | System Designer | **AI Agent & testing intelligence since 2026.09**: own the **Agent for the test platform** (multi-agent acceptance platform) plus evaluation of test-AI capabilities; 1 platform design + 5 npm-published plugins delivered within 2026.09–12. 2021.07 – 2026.08: test frameworks and daily automation, 100M+ log analysis, scheduling across 1,000+ executors |
 | 2020.04 – 2021.07 | Ruitian Investment Management | Full Stack Engineer | Tens of TB of trading-data cleaning and cross-validation, concurrent task framework |
 | 2017.08 – 2020.04 | Sharegine Network Technology | System Architect | Ten-million-scale data computed in seconds; 40-million-scale matching task queue |
 | 2016.08 – 2017.07 | Higgs Intelligence Technology | Full Stack Engineer | Deep dive into DRF; delivered meeting-room and recruiting systems |
@@ -213,6 +218,8 @@ where they can be controlled.
 * Evaluation and operations: golden evaluation sets, contract compliance and interception rate, trace
   observation, versioning + gates + gradual rollback, human in the loop
 * Model side: multi-model routing and fallback, cost/latency trade-offs, intranet model-gateway adaptation
+  and request probing; multi-engine ASR fusion with cross-engine agreement as the confidence signal;
+  multi-model cross-review (parallel external reviewers + human in the loop)
 
 **Backend & Architecture (expert)**
 

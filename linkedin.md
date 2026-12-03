@@ -23,7 +23,7 @@
 字段上限 220 字符。前 60 字符会出现在搜索结果和评论里，所以关键词放最前面。
 
 <!-- field: headline | limit: 220 -->
-AI Agent Engineer | Multi-agent platform design, agent evaluation & versioning, human-in-the-loop review | 11+ yrs Python/Django distributed systems | 5 DSH plugins on npm
+Agent R&D Engineer | Multi-agent platform design, agent evaluation & versioning, human-in-the-loop review | 11+ yrs Python/Django distributed systems | 5 DSH plugins on npm
 <!-- /field -->
 
 ## 3. About

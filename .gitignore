@@ -2,3 +2,6 @@
 *~
 .venv-pdf
 _build
+
+# 投递过程材料（含薪资、HR 沟通记录），只留本机，别提交
+applications/
